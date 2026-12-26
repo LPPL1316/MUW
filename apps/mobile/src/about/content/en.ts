@@ -12,7 +12,7 @@ import type { AboutContent, AboutDocument } from "../documents";
 
 const UPDATED = "5 November 2026";
 /** «Privacy» is final since the user approved it (TASK-237 D; without ads, TASK-267 B); dated the day the contacts (TASK-262 C), the figure drawn by hand (TASK-320), the activities added from a file (TASK-312 B), Apple Health and Health Connect (TASK-321 B) and the drawing inside a published photo (TASK-348) entered; redated for the whole drawing (TASK-390). */
-const PRIVACY_UPDATED = "5 November 2026";
+const PRIVACY_UPDATED = "27 December 2026";
 
 const help: AboutDocument = {
   title: "How MuW works",
@@ -426,7 +426,7 @@ const privacy: AboutDocument = {
     {
       heading: "Apple Health and Health Connect",
       blocks: [
-        "Once you turn on «Save to Apple Health» (iPhone) or «Save to Health Connect» (Android), every activity you save is also written there, on your phone: the sport, when it started and ended, the distance, the route and, for a run, the estimated active calories. MuW never reads your health data, and nothing from them reaches our server or any advertising. You can stop it in the Health app or in Health Connect. What is already there stays until you delete it there, also when you delete the run or your account.",
+        "Once you turn on «Save to Apple Health» (iPhone) or «Save to Health Connect» (Android), every activity you save is also written there, on your phone: the sport, when it started and ended, the distance, the route and, for a run, the estimated active calories. MuW reads from Apple Health only when you tap «Add» in «Your year»: your workouts of that year and their routes, on your phone, for the video you make there. They are not saved, and nothing from your health data reaches our server or any advertising. You can stop it in the Health app or in Health Connect. What is already there stays until you delete it there, also when you delete the run or your account.",
       ],
     },
     {

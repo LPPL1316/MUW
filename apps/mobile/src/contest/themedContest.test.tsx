@@ -133,7 +133,12 @@ function Around({
   );
 }
 
+/** Before either contest of the fixtures is over: on the real clock they
+ * end one day, and these tests with them. */
+const BEFORE_THE_ENDS = Date.parse("2026-11-10T12:00:00+01:00");
+
 beforeEach(() => {
+  jest.spyOn(Date, "now").mockReturnValue(BEFORE_THE_ENDS);
   forgetContest();
   closeContestPage();
   answers = {
@@ -149,6 +154,7 @@ beforeEach(() => {
 });
 
 afterEach(() => {
+  jest.mocked(Date.now).mockRestore();
   fetchSpy.mockRestore();
   forgetBlocked();
 });

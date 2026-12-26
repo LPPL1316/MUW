@@ -11,8 +11,9 @@ import type { HealthPhone } from "./healthPhone";
 
 /**
  * Apple Health on the iPhone (TASK-321, ADR-0281), through
- * `@kingstinct/react-native-healthkit`: what of it MuW uses. MuW only
- * writes; it never asks to read.
+ * `@kingstinct/react-native-healthkit`: what of it MuW uses to
+ * write a finished activity. The only reading is that of the video of the
+ * year, on the person's tap (year/healthYear.ts, TASK-402).
  */
 export type HealthKitModule = {
   isHealthDataAvailable(): boolean;

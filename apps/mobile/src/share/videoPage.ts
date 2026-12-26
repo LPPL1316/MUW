@@ -1,4 +1,5 @@
 import { MAPLIBRE_JS_SRI, MAPLIBRE_JS_URL } from "../map/mapPage";
+import { YEAR_SCRIPT } from "./yearDrawings";
 
 /**
  * The page of the hidden WebView that makes a run's video (TASK-295,
@@ -671,7 +672,7 @@ const SCRIPT = String.raw`
       return;
     }
     var width = widthOf(g, text, tracking);
-    var at = align === "center" ? x - width / 2 : x;
+    var at = align === "center" ? x - width / 2 : align === "right" ? x - width : x;
     g.textAlign = "left";
     for (var i = 0; i < text.length; i += 1) {
       g.fillText(text[i], at, y);
@@ -707,6 +708,7 @@ const SCRIPT = String.raw`
     return scene.colors[role] || scene.colors.ink;
   }
 
+${YEAR_SCRIPT}
   function draw(g, scene, ops) {
     g.globalAlpha = 1;
     g.fillStyle = scene.colors.paper;
@@ -799,9 +801,24 @@ const SCRIPT = String.raw`
         for (var j = 0; j < lines.length; j += 1) {
           write(g, lines[j], op.x, op.y + op.size * 1.2 * (j + 0.5), op.align, op.tracking);
         }
+        // Measured while the letters are still spaced.
+        var wordsWidth = op.unit ? widthOf(g, lines[0], op.tracking) : 0;
         if (spaced) {
           g.letterSpacing = "0px";
         }
+        if (op.unit) {
+          // On the words' baseline: both are drawn from their middle, and
+          // a capital's is about a third of its size over the baseline.
+          var unitX = op.x + wordsWidth + op.size * 0.14;
+          g.font = op.weight + " " + op.unit.size + "px " + FONT;
+          write(g, op.unit.text, unitX, op.y + op.size * 0.6 + (op.size - op.unit.size) * 0.35, "left", 0);
+        }
+      } else if (op.k === "tracks") {
+        drawTracks(g, scene, op);
+      } else if (op.k === "globe") {
+        drawGlobe(g, scene, op);
+      } else if (op.k === "rays") {
+        drawRays(g, scene, op);
       } else if (op.k === "emoji") {
         g.font = op.size * op.scale + "px " + FONT;
         g.textAlign = "center";

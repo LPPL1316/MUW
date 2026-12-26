@@ -4464,6 +4464,18 @@ c'è anche l'errore.
 | Account: chiave dell'app rifiutata, o risposta fuori dal contratto | This version of the app is no longer allowed in. Update the app. · Something went wrong on our side. Try again in a moment. |
 | Account: un campo che l'API rifiuterebbe | il primo che non va: Enter an email address, like name@example.com. · A username is 3 to 20 letters, digits, _ or . (no spaces). · A password is at least 8 characters. · You must be at least 16 to sign up. |
 
+## «Your year»: il video dell'anno (TASK-402, ADR-0336)
+
+Una riga di «Profile», sotto i due riquadri. La pagina, dall'alto: l'anno
+(due scelte), i totali, «Add your activities from other apps» (Apple Salute
+dove c'è HealthKit, i file dove c'è il selettore; ognuno col suo numero,
+«Add» e «Remove»), «Music» come nel post, «Export video».
+
+Il video è 1080 × 1920, 36 s, sui colori di «Night». Il giallo è solo del
+mese che si disegna, dell'attività più lunga e del migliore. Quello che conta
+sta fra 212 e 1520 pixel dall'alto: sopra e sotto Instagram mette i suoi
+testi. Le linee si assottigliano quando sono tante (`pencil`).
+
 ## Cosa esce dal telefono
 
 - **La partenza**: va all'API sul PC, in rete locale, con forma e

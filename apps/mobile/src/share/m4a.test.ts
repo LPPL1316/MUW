@@ -2,7 +2,7 @@ import { createHash } from "crypto";
 import { readFileSync } from "fs";
 import { join } from "path";
 
-import { AAC_PACKET, audioTrackOf } from "./m4a";
+import { AAC_PACKET, audioTrackOf, loopedTrack } from "./m4a";
 import { mp4Of, musicDuration } from "./mp4";
 
 const FOLDER = join(__dirname, "../../assets/music");
@@ -96,5 +96,26 @@ describe("audioTrackOf", () => {
     const at = Buffer.from(broken).indexOf("edts");
     broken.set([0x66, 0x72, 0x65, 0x65], at); // "free"
     expect(() => audioTrackOf(broken)).toThrow("no edts");
+  });
+});
+
+describe("loopedTrack (the video of the year, TASK-402)", () => {
+  const track = audioTrackOf(bytesOf("energy"));
+
+  it("leaves a track long enough as it is", () => {
+    expect(loopedTrack(track, 12)).toBe(track);
+  });
+
+  it("plays it again from its start, primed once, for as long as the video", () => {
+    const looped = loopedTrack(track, 36);
+    expect(looped.frames).toBe(36 * 44_100);
+    expect(looped.packets.length * AAC_PACKET).toBeGreaterThanOrEqual(
+      looped.priming + looped.frames,
+    );
+    const n = track.packets.length;
+    expect(looped.packets.slice(0, n)).toEqual(track.packets);
+    // 2112 samples of priming: two whole packets, not played again.
+    expect(looped.packets[n]).toBe(track.packets[2]);
+    expect(musicDuration(looped, 36 * 90_000)).toBe(36 * 90_000);
   });
 });

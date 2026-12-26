@@ -9,7 +9,7 @@ import type { AboutContent, AboutDocument } from "../documents";
 
 const UPDATED = "5 novembre 2026";
 /** «Privacy» is final since the user approved it (TASK-237 D; without ads, TASK-267 B); dated the day Apple Health and Health Connect entered (TASK-321 B); redated for the whole drawing (TASK-390). */
-const PRIVACY_UPDATED = "5 novembre 2026";
+const PRIVACY_UPDATED = "27 dicembre 2026";
 
 const help: AboutDocument = {
   title: "Come funziona MuW",
@@ -423,7 +423,7 @@ const privacy: AboutDocument = {
     {
       heading: "Apple Salute e Health Connect",
       blocks: [
-        "Quando accendi «Salva in Apple Salute» (iPhone) o «Salva in Health Connect» (Android), ogni attività che salvi viene scritta anche lì, sul telefono: lo sport, quando è iniziata e finita, la distanza, il percorso e, per una corsa, le calorie attive stimate. MuW non legge mai i tuoi dati di salute, e niente di questi arriva al nostro server o a qualche pubblicità. Puoi fermarlo nell'app Salute o in Health Connect. Quello che c'è già resta finché non lo cancelli lì, anche quando cancelli la corsa o il tuo account.",
+        "Quando accendi «Salva in Apple Salute» (iPhone) o «Salva in Health Connect» (Android), ogni attività che salvi viene scritta anche lì, sul telefono: lo sport, quando è iniziata e finita, la distanza, il percorso e, per una corsa, le calorie attive stimate. MuW legge da Apple Salute solo quando tocchi «Aggiungi» in «Il tuo anno»: i tuoi allenamenti di quell'anno e i loro percorsi, sul telefono, per il video che fai lì. Non vengono salvati, e niente dei tuoi dati di salute arriva al nostro server o a qualche pubblicità. Puoi fermarlo nell'app Salute o in Health Connect. Quello che c'è già resta finché non lo cancelli lì, anche quando cancelli la corsa o il tuo account.",
       ],
     },
     {

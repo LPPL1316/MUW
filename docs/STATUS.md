@@ -2897,6 +2897,14 @@ Dal 2026-09-24 più sessioni lavorano insieme, con le regole di
   `tasks/TASK-398.md`.
   **Chiuso il 2026-11-05**: #827 in main (`42e0433a`); vedi «Completato».
 
+- **TASK-402 — Il video dell'anno, «Your year»** (2026-12-27; richiesta
+  dell'utente; numeri presi senza coordinatore, ADR-0336). In «Profile» un
+  video di 36 s targato MuW con le attività di un anno; si aggiungono quelle
+  di Apple Salute e dell'archivio di Strava, lette solo sul telefono. Solo
+  app. Branch `claude/loving-curie-wwy5r1`, PR in bozza. **Prossimo**: il sì
+  dell'utente su testi, Privacy e permesso di Salute (cambia l'impronta iOS:
+  serve una build nativa), poi la prova sull'iPhone. `tasks/TASK-402.md`.
+
 ## Completato
 
 - **TASK-398 — «town cat 5000» rosso in CI: l'immagine ubuntu-26.04**

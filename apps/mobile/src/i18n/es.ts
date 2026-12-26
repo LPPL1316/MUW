@@ -1897,4 +1897,55 @@ export const ES: Table = {
   "Notifications, {count} new": "Notificaciones, {count} nuevas",
   "No notifications yet. Reactions, comments, follows and tags will show up here.":
     "Aún no hay notificaciones. Aquí aparecerán reacciones, comentarios, seguimientos y etiquetas.",
+
+  // src/year (TASK-402: the video of the year)
+  "Your year": "Tu año",
+  "All your activities of a year in one video, ready for Instagram.":
+    "Todas tus actividades de un año en un vídeo, listo para Instagram.",
+  "No activities in {year} yet.": "Aún no hay actividades en {year}.",
+  "Add your activities from other apps": "Añade tus actividades de otras apps",
+  "Apple Health and Fitness": "Apple Salud y Fitness",
+  "The workouts of your Apple Watch, of Fitness and of the apps that write to Apple Health.":
+    "Los entrenos de tu Apple Watch, de Fitness y de las apps que escriben en Apple Salud.",
+  "Strava and other files": "Strava y otros archivos",
+  "Ask Strava for your archive on strava.com: Settings, My Account, Download your account. Save the .zip it sends you in «Files» and pick it here. GPX, TCX and FIT files of any app work too.":
+    "Pide a Strava tu archivo en strava.com: Configuración, Mi cuenta, Descargar tu cuenta. Guarda en «Archivos» el .zip que te envía y elígelo aquí. También valen los archivos GPX, TCX y FIT de cualquier app.",
+  "They are read on this phone, only for this video: MuW does not save them or send them anywhere.":
+    "Se leen en este teléfono, solo para este vídeo: MuW no las guarda ni las envía a ningún sitio.",
+  "Only the lines of your activities, without a map or the names of places.":
+    "Solo las líneas de tus actividades, sin mapa ni nombres de lugares.",
+  "Reading…": "Leyendo…",
+  "Reading… {done} of {count}": "Leyendo… {done} de {count}",
+  "These activities could not be read. Try again.":
+    "No se han podido leer estas actividades. Inténtalo de nuevo.",
+  "{count} file left out: no positions, or not an activity.":
+    "{count} archivo excluido: sin posiciones, o no es una actividad.",
+  "{count} files left out: no positions, or not an activity.":
+    "{count} archivos excluidos: sin posiciones, o no son actividades.",
+  "Apple Health gave no workouts of {year}. Check that MuW may read them in the Health app: Sharing, Apps, MuW.":
+    "Apple Salud no ha dado entrenos de {year}. Comprueba que MuW puede leerlos en la app Salud: Compartir, Apps, MuW.",
+  "No activities of {year} in these files.":
+    "No hay actividades de {year} en estos archivos.",
+  "{n} activity": "{n} actividad",
+  "{n} activities": "{n} actividades",
+  "{n} hour": "{n} hora",
+  "{n} hours": "{n} horas",
+  "{n} day in a row": "{n} día seguido",
+  "{n} days in a row": "{n} días seguidos",
+  "Longest · {sport}": "Más larga · {sport}",
+  "Other sports": "Otros deportes",
+  "Most time out": "Más tiempo fuera",
+  "Best 7 days": "Mejores 7 días",
+  "Days in a row": "Días seguidos",
+  "By sport": "Por deporte",
+  "Month by month": "Mes a mes",
+  "Day by day": "Día a día",
+  "Best of {year}": "Lo mejor de {year}",
+  workouts: "entrenos",
+  "Best month": "Mejor mes",
+  "active days": "días activos",
+  "Active days": "Días activos",
+  Activities: "Actividades",
+  Hours: "Horas",
+  "Longest activity": "Actividad más larga",
 };

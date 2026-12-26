@@ -34,6 +34,7 @@ import {
 import { GuideRow } from "../tour/GuideRow";
 import { tourTexts } from "../tour/tourTexts";
 import { askTour } from "../tour/useTour";
+import { YearPage } from "../year/YearPage";
 import { SignInScreen } from "./SignInScreen";
 
 type Notice = { text: string; tone: "warning" | "muted" };
@@ -54,10 +55,10 @@ function noticeOf(notice: SignedOutNotice): Notice {
 }
 
 /** The pages of «Profile»: the account, the routes it keeps (TASK-171), the
- * runs it recorded (TASK-172), its settings (TASK-177), its username and
+ * runs it recorded (TASK-172), the video of its year (TASK-402), its settings (TASK-177), its username and
  * bio (TASK-116), and the texts of «ABOUT», over «Settings» (TASK-184). */
 export type ProfilePage =
-  "account" | "favorites" | "activities" | "settings" | "edit" | AboutId;
+  "account" | "favorites" | "activities" | "year" | "settings" | "edit" | AboutId;
 
 /** In English: shown with `t()` (TASK-210). A text of «ABOUT» has its own
  * title, on its own screen. */
@@ -65,6 +66,7 @@ const TITLES: Record<Exclude<ProfilePage, AboutId>, string> = {
   account: tLater("Profile"),
   favorites: tLater("Favorites"),
   activities: tLater("My activities"),
+  year: tLater("Your year"),
   settings: tLater("Settings"),
   edit: tLater("Edit profile"),
 };
@@ -72,6 +74,7 @@ const TITLES: Record<Exclude<ProfilePage, AboutId>, string> = {
 /** Pages of the account itself: who signs in again does not land there.
  * Not «Help»: «Guide» opens it without an account too (TASK-266). */
 const ACCOUNT_PAGES: ProfilePage[] = [
+  "year",
   "settings",
   "edit",
   ...ABOUT_IDS.filter((id) => id !== "help"),
@@ -155,6 +158,8 @@ export function ProfileScreen({ account, page, onPage, hint, onBack }: Props) {
         {inside ? (
           under === "activities" ? (
             <ActivitiesList />
+          ) : under === "year" ? (
+            <YearPage user={state.session.user} />
           ) : under === "settings" ? (
             <SettingsPage
               user={state.session.user}

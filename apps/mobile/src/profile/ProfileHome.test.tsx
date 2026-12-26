@@ -60,12 +60,18 @@ test("a heart by «Favorites», a running man by «My activities», each with it
   expect(activities).toHaveTextContent("🏃‍♂️›5My activities");
 });
 
-test("each tile and «Settings» open their page", async () => {
+test("each tile, «Your year» and «Settings» open their page", async () => {
   const onOpen = await show();
   await fireEvent.press(screen.getByRole("button", { name: /^Favorites/ }));
   await fireEvent.press(screen.getByRole("button", { name: /^My activities/ }));
+  await fireEvent.press(screen.getByRole("button", { name: "Your year" }));
   await fireEvent.press(screen.getByRole("button", { name: "Settings" }));
-  expect(onOpen.mock.calls).toEqual([["favorites"], ["activities"], ["settings"]]);
+  expect(onOpen.mock.calls).toEqual([
+    ["favorites"],
+    ["activities"],
+    ["year"],
+    ["settings"],
+  ]);
 });
 
 test("until a list has come its tile says no number", async () => {

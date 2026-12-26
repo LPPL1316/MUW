@@ -157,3 +157,17 @@ L'esito è una tabella per la scelta dell'utente, nessun codice.
 - «Open in MuW» da un'altra app (MuW nel foglio di condivisione per i
   file GPX) vuole una configurazione nativa: resta per la build nativa
   dopo, insieme al selettore.
+
+## 10. Per il video dell'anno (TASK-402, ADR-0336)
+
+In «Your year» si aggiungono le attività di un anno **solo per il video**:
+non diventano corse di «My activities» e non lasciano il telefono.
+
+- **Apple Salute** (con Fitness, Apple Watch e le app che ci scrivono):
+  allenamenti e tracce dell'anno, letti al tocco su «Add».
+- **L'archivio di Strava**: lo `.zip` che Strava manda a chi lo chiede. Se ne
+  leggono solo i file di `activities/` (GPX, TCX, FIT, anche `.gz`). Qui gli
+  zip si aprono; in «Add past activity» (§9) ancora no.
+- **File GPX, TCX e FIT** di qualsiasi app, anche molti insieme.
+
+Il collegamento diretto a Strava resta alla parte E (§8).

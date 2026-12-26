@@ -184,10 +184,13 @@ export type VideoOp =
       weight: number;
       tracking: number;
       color: ColorRole;
-      align: "left" | "center";
+      align: "left" | "center" | "right";
       maxWidth: number;
       lines: number;
       alpha: number;
+      /** A unit after the words, on their baseline, `size` pixels tall
+       * (the video of the year, TASK-402). */
+      unit?: { text: string; size: number };
     }
   /** An emoji, centred on x, y, grown by `scale`. */
   | {
@@ -198,7 +201,64 @@ export type VideoOp =
       size: number;
       scale: number;
       alpha: number;
+    }
+  /** The lines of `set`, each fitted in the circle at x, y of radius `r`,
+   * drawing themselves one after the other as far as `share` (0 to 1), a
+   * dot at each pen (the video of the year, TASK-402). `opacity` of each
+   * line, so where many pass is darker. */
+  | {
+      k: "tracks";
+      set: number;
+      x: number;
+      y: number;
+      r: number;
+      share: number;
+      width: number;
+      color: ColorRole;
+      opacity: number;
+      alpha: number;
+    }
+  /** Every line of the scene's sets on a globe, turned by `spin` radians;
+   * `gather` from 0, each line still in its set's circle, to 1, all on the
+   * globe. The scene's `hero` draws itself over it as far as `share`. */
+  | {
+      k: "globe";
+      x: number;
+      y: number;
+      r: number;
+      spin: number;
+      gather: number;
+      share: number;
+      width: number;
+      opacity: number;
+      alpha: number;
+    }
+  /** The scene's `days` as rays around a circle, from the top clockwise, as
+   * many as `share`; `inner` the circle, `outer` the longest day. */
+  | {
+      k: "rays";
+      x: number;
+      y: number;
+      inner: number;
+      outer: number;
+      share: number;
+      width: number;
+      alpha: number;
     };
+
+/** What the video of a year draws many times (TASK-402), told once. */
+export type YearDrawings = {
+  /** Lines in a circle of radius 1000 about 0, 0: x0, y0, x1, y1, … */
+  lines: number[][];
+  /** Lines drawn together, by their place in `lines`, and the circle they
+   * leave for the globe; null for a set that is never on it. */
+  sets: { lines: number[]; cell: { x: number; y: number; r: number } | null }[];
+  /** The line that draws itself on the globe, and the `spin` it faces who
+   * looks at; null for none. */
+  hero: { line: number; spin: number; width: number } | null;
+  /** Each day from 0 to 1, the longest. */
+  days: number[];
+};
 
 export type VideoScene = {
   width: number;
@@ -212,9 +272,11 @@ export type VideoScene = {
   paths: number[][];
   /** What each picture shows, in order. */
   frames: VideoOp[][];
+  /** Only in the video of a year (TASK-402). */
+  year?: YearDrawings;
 };
 
-const HEART_PATH = 0;
+export const HEART_PATH = 0;
 const RUN_PATH = 1;
 
 /** The most points of the run's line, and the closest two may be. */

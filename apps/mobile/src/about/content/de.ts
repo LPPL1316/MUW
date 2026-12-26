@@ -11,7 +11,7 @@ import type { AboutContent, AboutDocument } from "../documents";
 
 const UPDATED = "5. November 2026";
 /** «Privacy» is final since the user approved it (TASK-237 D; without ads, TASK-267 B); dated the day Apple Health and Health Connect entered (TASK-321 B); redated for the whole drawing (TASK-390). */
-const PRIVACY_UPDATED = "5. November 2026";
+const PRIVACY_UPDATED = "27. Dezember 2026";
 
 const help: AboutDocument = {
   title: "So funktioniert MuW",
@@ -425,7 +425,7 @@ const privacy: AboutDocument = {
     {
       heading: "Apple Health und Health Connect",
       blocks: [
-        "Sobald du «In Apple Health speichern» (iPhone) oder «In Health Connect speichern» (Android) einschaltest, wird jede Aktivität, die du speicherst, auch dort geschrieben, auf deinem Telefon: die Sportart, wann sie begann und endete, die Distanz, die Route und, bei einem Lauf, die geschätzten aktiven Kalorien. MuW liest nie deine Gesundheitsdaten, und nichts davon erreicht unseren Server oder irgendeine Werbung. Du kannst es in der Health-App oder in Health Connect beenden. Was schon dort ist, bleibt, bis du es dort löschst, auch wenn du den Lauf oder dein Konto löschst.",
+        "Sobald du «In Apple Health speichern» (iPhone) oder «In Health Connect speichern» (Android) einschaltest, wird jede Aktivität, die du speicherst, auch dort geschrieben, auf deinem Telefon: die Sportart, wann sie begann und endete, die Distanz, die Route und, bei einem Lauf, die geschätzten aktiven Kalorien. MuW liest nur dann aus Apple Health, wenn du in «Dein Jahr» auf «Hinzufügen» tippst: deine Trainings dieses Jahres und ihre Routen, auf deinem Telefon, für das Video, das du dort machst. Sie werden nicht gespeichert, und nichts von deinen Gesundheitsdaten erreicht unseren Server oder irgendeine Werbung. Du kannst es in der Health-App oder in Health Connect beenden. Was schon dort ist, bleibt, bis du es dort löschst, auch wenn du den Lauf oder dein Konto löschst.",
       ],
     },
     {

@@ -14,7 +14,7 @@ import {
   VIDEO_PAGE_BASE,
   type VideoPageMessage,
 } from "./videoPage";
-import { videoScene } from "./videoScene";
+import { type VideoScene, videoScene } from "./videoScene";
 
 /** The scripts of the page without a source, as the WebView runs them:
  * the frames from a timer, then the page's own. */
@@ -258,6 +258,7 @@ function fakeContext(written: string[]) {
     fillText: jest.fn((text: string) => written.push(text)),
     measureText: jest.fn((text: string) => ({ width: text.length * 20 })),
     createLinearGradient: jest.fn(() => ({ addColorStop: jest.fn() })),
+    createRadialGradient: jest.fn(() => ({ addColorStop: jest.fn() })),
   };
   return new Proxy(calls, {
     get: (target, key: string) => (target[key] ??= jest.fn()),
@@ -772,5 +773,151 @@ describe("the video page, with a fake map, in 3D", () => {
     expect(Math.max(...zooms)).toBeCloseTo(1.06, 2);
     // About the middle of the drawing's box, in pixels.
     expect(context.translate).toHaveBeenCalledWith(540, 864);
+  });
+});
+
+describe("the drawings of the video of a year (TASK-402)", () => {
+  const base = videoScene(RUN, POST_RESULTS, [], "paper");
+  const cell = { x: 200, y: 200, r: 100 };
+  const scene = (frames: VideoScene["frames"], hero = true): VideoScene => ({
+    ...base,
+    frames,
+    year: {
+      lines: [
+        [-1000, 0, 1000, 0],
+        [0, -1000, 0, 1000],
+        [-600, -600, 600, 600],
+      ],
+      sets: [
+        { lines: [0, 1], cell },
+        { lines: [], cell: null },
+      ],
+      hero: hero ? { line: 2, spin: 0.5, width: 10 } : null,
+      days: [0, 0.5, 1, 0],
+    },
+  });
+  const tracks = {
+    k: "tracks",
+    set: 0,
+    ...cell,
+    width: 2,
+    color: "ink",
+    opacity: 0.5,
+    alpha: 1,
+  } as const;
+  const globe = {
+    k: "globe",
+    x: 540,
+    y: 800,
+    r: 400,
+    spin: 0.5,
+    width: 2,
+    opacity: 0.5,
+    alpha: 1,
+  } as const;
+  const drawn = async (video: VideoScene) => {
+    const { FakeEncoder } = fakeEncoder(VIDEO_CODECS);
+    const made = page(FakeEncoder);
+    await until(made.posted, "ready");
+    made.make(video);
+    await until(made.posted, "done", "failed");
+    expect(made.posted[made.posted.length - 1].type).toBe("done");
+    return made;
+  };
+
+  test("the lines of a circle draw one after the other, a dot at each pen", async () => {
+    const { context } = await drawn(scene([[{ ...tracks, share: 0.2 }]]));
+    // Only the first has begun: two thirds of its 200 pixels.
+    expect(context.moveTo.mock.calls).toEqual([[100, 200]]);
+    const [x, y] = context.lineTo.mock.calls[0] as [number, number];
+    expect(x).toBeCloseTo(100 + (200 * 0.2) / 0.3, 3);
+    expect(y).toBe(200);
+    expect(context.arc).toHaveBeenCalledTimes(1);
+  });
+
+  test("a circle that is whole is drawn once, then copied", async () => {
+    const op = { ...tracks, share: 1 };
+    const { context } = await drawn(scene([[op], [op], [op]]));
+    expect(context.moveTo).toHaveBeenCalledTimes(2);
+    expect(context.drawImage).toHaveBeenCalledTimes(3);
+  });
+
+  test("before they leave, the lines of the globe lie in their circle", async () => {
+    const { context } = await drawn(scene([[{ ...globe, gather: 0, share: 0 }]]));
+    const ends = [...context.moveTo.mock.calls, ...context.lineTo.mock.calls];
+    expect(ends).toEqual(
+      expect.arrayContaining([
+        [100, 200],
+        [300, 200],
+        [200, 100],
+        [200, 300],
+      ]),
+    );
+  });
+
+  test("on the globe every point is inside its edge, and the longest faces who looks", async () => {
+    const { context } = await drawn(scene([[{ ...globe, gather: 1, share: 1 }]]));
+    const ends = [...context.moveTo.mock.calls, ...context.lineTo.mock.calls] as [
+      number,
+      number,
+    ][];
+    expect(ends.length).toBeGreaterThan(4);
+    for (const [x, y] of ends) {
+      expect(Math.hypot(x - 540, y - 800)).toBeLessThanOrEqual(400.001);
+    }
+    // The hero, drawn last: its two ends on either side of the middle.
+    const moves = context.moveTo.mock.calls as [number, number][];
+    const lines = context.lineTo.mock.calls as [number, number][];
+    const [from, to] = [moves[moves.length - 1], lines[lines.length - 1]];
+    expect((from[0] + to[0]) / 2).toBeCloseTo(540, 3);
+    expect((from[1] + to[1]) / 2).toBeCloseTo(800, 3);
+  });
+
+  test("a year without a line has a globe without a hero", async () => {
+    await drawn(scene([[{ ...globe, gather: 1, share: 1 }]], false));
+  });
+
+  test("the days are rays, as many as have gone by", async () => {
+    const rays = {
+      k: "rays",
+      x: 500,
+      y: 500,
+      inner: 100,
+      outer: 300,
+      width: 3,
+      alpha: 1,
+    } as const;
+    const { context } = await drawn(scene([[{ ...rays, share: 0.5 }]]));
+    expect(context.moveTo).toHaveBeenCalledTimes(2);
+    // From the top.
+    expect(context.moveTo.mock.calls[0]).toEqual([
+      expect.closeTo(500, 5),
+      expect.closeTo(400, 5),
+    ]);
+  });
+
+  test("a unit is written after its number", async () => {
+    const { written } = await drawn(
+      scene([
+        [
+          {
+            k: "text",
+            text: "4,900",
+            x: 0,
+            y: 0,
+            size: 100,
+            weight: 800,
+            tracking: 0,
+            color: "ink",
+            align: "left",
+            maxWidth: 1000,
+            lines: 1,
+            alpha: 1,
+            unit: { text: "km", size: 40 },
+          },
+        ],
+      ]),
+    );
+    expect(written).toEqual(["4,900", "km"]);
   });
 });

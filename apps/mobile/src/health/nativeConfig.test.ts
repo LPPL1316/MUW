@@ -42,23 +42,23 @@ const APPROVED =
 const APPROVED_READ: [Record<string, Record<string, string>>, string][] = [
   [
     en,
-    "MuW reads your heart rate from Apple Health during each activity, to show it with the activity and in your post. You can hide it before you publish.",
+    "MuW reads your heart rate from Apple Health during each activity, to show it with the activity and in your post. You can hide it before you publish. MuW also reads your workouts and their routes when you add them to the video of your year; they stay on your phone.",
   ],
   [
     it,
-    "MuW legge il tuo battito da Apple Salute durante ogni attività, per mostrarlo con l'attività e nel tuo post. Puoi nasconderlo prima di pubblicare.",
+    "MuW legge il tuo battito da Apple Salute durante ogni attività, per mostrarlo con l'attività e nel tuo post. Puoi nasconderlo prima di pubblicare. MuW legge anche i tuoi allenamenti e i loro percorsi quando li aggiungi al video del tuo anno; restano sul telefono.",
   ],
   [
     de,
-    "MuW liest deine Herzfrequenz aus Apple Health während jeder Aktivität, um sie mit der Aktivität und in deinem Beitrag zu zeigen. Du kannst sie vor dem Veröffentlichen ausblenden.",
+    "MuW liest deine Herzfrequenz aus Apple Health während jeder Aktivität, um sie mit der Aktivität und in deinem Beitrag zu zeigen. Du kannst sie vor dem Veröffentlichen ausblenden. MuW liest auch deine Trainings und ihre Routen, wenn du sie zum Video deines Jahres hinzufügst; sie bleiben auf deinem Telefon.",
   ],
   [
     fr,
-    "MuW lit ta fréquence cardiaque dans Apple Santé pendant chaque activité, pour l'afficher avec l'activité et dans ta publication. Tu peux la masquer avant de publier.",
+    "MuW lit ta fréquence cardiaque dans Apple Santé pendant chaque activité, pour l'afficher avec l'activité et dans ta publication. Tu peux la masquer avant de publier. MuW lit aussi tes entraînements et leurs parcours quand tu les ajoutes à la vidéo de ton année ; ils restent sur ton téléphone.",
   ],
   [
     es,
-    "MuW lee tu frecuencia cardíaca de Apple Salud durante cada actividad, para mostrarla con la actividad y en tu publicación. Puedes ocultarla antes de publicar.",
+    "MuW lee tu frecuencia cardíaca de Apple Salud durante cada actividad, para mostrarla con la actividad y en tu publicación. Puedes ocultarla antes de publicar. MuW también lee tus entrenos y sus rutas cuando los añades al vídeo de tu año; se quedan en tu teléfono.",
   ],
 ];
 

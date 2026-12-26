@@ -11,7 +11,7 @@ import type { AboutContent, AboutDocument } from "../documents";
 
 const UPDATED = "5 novembre 2026";
 /** «Privacy» is final since the user approved it (TASK-237 D; without ads, TASK-267 B); dated the day Apple Health and Health Connect entered (TASK-321 B); redated for the whole drawing (TASK-390). */
-const PRIVACY_UPDATED = "5 novembre 2026";
+const PRIVACY_UPDATED = "27 décembre 2026";
 
 const help: AboutDocument = {
   title: "Comment fonctionne MuW",
@@ -425,7 +425,7 @@ const privacy: AboutDocument = {
     {
       heading: "Apple Santé et Health Connect",
       blocks: [
-        "Dès que tu actives «Enregistrer dans Apple Santé» (iPhone) ou «Enregistrer dans Health Connect» (Android), chaque activité que tu enregistres y est aussi écrite, sur ton téléphone : le sport, quand elle a commencé et fini, la distance, le parcours et, pour une course, les calories actives estimées. MuW ne lit jamais tes données de santé, et rien de celles-ci n'atteint notre serveur ni aucune publicité. Tu peux l'arrêter dans l'app Santé ou dans Health Connect. Ce qui y est déjà reste jusqu'à ce que tu l'y supprimes, même quand tu supprimes la course ou ton compte.",
+        "Dès que tu actives «Enregistrer dans Apple Santé» (iPhone) ou «Enregistrer dans Health Connect» (Android), chaque activité que tu enregistres y est aussi écrite, sur ton téléphone : le sport, quand elle a commencé et fini, la distance, le parcours et, pour une course, les calories actives estimées. MuW lit dans Apple Santé seulement quand tu touches «Ajouter» dans «Ton année» : tes entraînements de cette année-là et leurs parcours, sur ton téléphone, pour la vidéo que tu y fais. Ils ne sont pas enregistrés, et rien de tes données de santé n'atteint notre serveur ni aucune publicité. Tu peux l'arrêter dans l'app Santé ou dans Health Connect. Ce qui y est déjà reste jusqu'à ce que tu l'y supprimes, même quand tu supprimes la course ou ton compte.",
       ],
     },
     {

@@ -30,12 +30,13 @@ import { useProfilePhoto } from "./useProfilePhoto";
 const GEAR = require("../../assets/ui/tabs/settings.png");
 
 /** What «Profile» opens from its first page. */
-export type ProfileSection = "favorites" | "activities" | "settings";
+export type ProfileSection = "favorites" | "activities" | "year" | "settings";
 
 /** The pictures of the sections: emoji, the only colour that is not a token. */
 export const SECTION_EMOJI: Record<ProfileSection, string> = {
   favorites: "❤️",
   activities: "🏃‍♂️",
+  year: "🎬",
   settings: "⚙️",
 };
 
@@ -58,7 +59,8 @@ type Props = {
  * and whom it follows (TASK-211), what it keeps in two tiles with their
  * number, the way to «Settings» (its gear at the top right since
  * TASK-367), and the drawings it made public
- * (TASK-117), as the others see them. A tap on the circle opens the ways
+ * (TASK-117), as the others see them. Under the tiles, the way to «Your
+ * year», its video (TASK-402). A tap on the circle opens the ways
  * to change the picture under it, as the row of «Settings» (TASK-207).
  * «Guide» (TASK-266), then «Blocked people», to unblock (TASK-121); after
  * a block the lists of who follows are read again: a block ends every
@@ -147,6 +149,12 @@ export function ProfileHome({
           onPress={() => onOpen("activities")}
         />
       </View>
+      {/* The video of the year (TASK-402). */}
+      <SectionRow
+        emoji={SECTION_EMOJI.year}
+        name={t("Your year")}
+        onPress={() => onOpen("year")}
+      />
       {onGuide && <SectionRow emoji="❓" name={tourTexts().guide} onPress={onGuide} />}
       <BlockedPeople />
       <ProfileGallery

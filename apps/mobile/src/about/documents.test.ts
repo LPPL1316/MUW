@@ -127,7 +127,7 @@ describe("«Privacy» is final, approved by the user (TASK-237 D)", () => {
   test.each(CONTENTS)("in «%s», with the day of the approval", (_, content) => {
     expect(content.privacy.draft).toBe(false);
     expect(content.privacy.updated).toMatch(
-      /^5 November 2026$|^5 novembre 2026$|^5\. November 2026$|^5 de noviembre de 2026$/,
+      /^27 December 2026$|^27 dicembre 2026$|^27 décembre 2026$|^27\. Dezember 2026$|^27 de diciembre de 2026$/,
     );
   });
 

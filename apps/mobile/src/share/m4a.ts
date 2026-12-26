@@ -123,3 +123,25 @@ export function audioTrackOf(bytes: Uint8Array): AudioTrack {
     frames: Math.round((segment * rate) / movieScale),
   };
 }
+
+/**
+ * `track` over and over until it lasts `seconds` (the video of the year,
+ * TASK-402, is longer than a track); the same track when it is long enough.
+ * The packets that only prime the decoder come once, at the start.
+ */
+export function loopedTrack(track: AudioTrack, seconds: number): AudioTrack {
+  const wanted = Math.round(seconds * track.rate);
+  const again = track.packets.slice(Math.floor(track.priming / AAC_PACKET));
+  if (track.frames >= wanted || again.length === 0) {
+    return track;
+  }
+  const packets = [...track.packets];
+  while (packets.length * AAC_PACKET - track.priming < wanted) {
+    packets.push(...again);
+  }
+  return {
+    ...track,
+    packets,
+    frames: Math.min(wanted, packets.length * AAC_PACKET - track.priming),
+  };
+}

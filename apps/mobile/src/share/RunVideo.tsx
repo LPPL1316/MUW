@@ -7,7 +7,7 @@ import { WebView } from "react-native-webview";
 import { t } from "../i18n";
 import { color } from "../theme/tokens";
 import { isPreview } from "../updates/channel";
-import type { AudioTrack } from "./m4a";
+import { type AudioTrack, loopedTrack } from "./m4a";
 import { mp4Of, type VideoSample } from "./mp4";
 import {
   bytesOfBase64,
@@ -80,9 +80,13 @@ export function RunVideo({
     [scene],
   );
   // The music's packets, read once while the pictures are made; null when
-  // they could not be read.
+  // they could not be read. Again from its start under a longer video.
   const [audio] = useState<Promise<AudioTrack | null> | null>(() =>
-    music === null ? null : musicTrack(music).catch(() => null),
+    music === null
+      ? null
+      : musicTrack(music)
+          .then((track) => loopedTrack(track, scene.frames.length / scene.fps))
+          .catch(() => null),
   );
   // The latest callbacks, for the timer and the page's messages.
   const callbacks = useRef({ onProgress, onEnd, onTimes });

@@ -23112,3 +23112,45 @@ cambiarla avrebbe allargato il task a un file di tutti.
 una sottoquery (`vo2max_sql`) e l'orologio degli account (`Profiles.now`).
 
 ---
+
+## ADR-0336 — Il video dell'anno: sulla pagina del video della corsa, con le attività di altre app lette solo sul telefono
+
+**Stato**: Attiva, i testi da approvare · 2026-12-27 · TASK-402. La sezione e
+le fonti sono richieste dell'utente; il resto è deciso dall'agente su delega
+dell'utente. Estende ADR-0254 e ADR-0262.
+
+**Contesto**: l'utente vuole un Reel di riepilogo dell'anno targato MuW, e
+poterci mettere le attività di Strava, Fitness e Apple Salute.
+
+**Decisione**:
+
+1. **La stessa pagina nascosta del video della corsa** (`videoPage`,
+   `RunVideo`), con tre disegni in più (`tracks`, `globe`, `rays`, in
+   `yearDrawings.ts`): niente di nativo, nessuna dipendenza. La scena
+   (`yearScene.ts`) decide tutto e si prova nei test.
+2. **36 secondi**: tre volte una delle musiche, che si ripetono
+   (`loopedTrack`).
+3. **Solo linee**, senza mappa né nomi di luoghi: il video gira fuori
+   dall'app e non mostra dove si vive.
+4. **I totali li conta il telefono** dalle pagine di `GET /me/activities`: il
+   server non cambia. Il dislivello non c'è, perché l'elenco non lo dà.
+5. **Apple Salute e i file si leggono sul telefono, al tocco, e restano in
+   memoria** finché l'app è aperta: né disco né rete. Così i dati di Salute
+   non entrano nel database, nel Feed, nel gioco o nella pubblicità.
+6. **Strava: l'archivio che scarica l'utente, non l'API.** L'accordo API
+   lascia mostrare i dati di un utente solo a lui; l'archivio è suo. Zip,
+   gzip e DEFLATE si leggono con codice nostro (`zip.ts`, `inflate.ts`).
+7. **Doppioni**: due attività che si sovrappongono per almeno metà della più
+   corta sono la stessa; vale quella di MuW, poi il file, poi Salute.
+
+**Conseguenze**:
+
+- la Privacy non può più dire «MuW never reads your health data», e il testo
+  iOS del permesso di lettura nomina gli allenamenti: servono il sì
+  dell'utente e la copia sul sito;
+- quel testo sta in `app.json`: **l'impronta iOS cambia**. Dopo il merge gli
+  aggiornamenti OTA di `production` arrivano solo a una build nativa nuova.
+
+**Alternative scartate**: un video fatto dal server (posizioni e costi in
+più); salvare tutto in «My activities» (un anno intero nel database, e i dati
+di Salute sul server); una libreria per gli zip (dipendenza nuova).

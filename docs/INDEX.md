@@ -69,6 +69,7 @@ Trova la riga che descrive il tuo task, leggi solo quei documenti.
 | L'escursionismo «Hike» (pilota della struttura degli sport): la rete dei sentieri, le misure | `tasks/TASK-377.md`, `DECISIONS.md` ADR-0321, `sports/hike.md`, `sports/COME-AGGIUNGERE.md` |
 | La palestra «Gym»: sessione senza traccia, esercizi e serie, timer di recupero, traguardi, classifica mensile | `tasks/TASK-385.md`, `DECISIONS.md` ADR-0327, `sports/gym.md` |
 | I movimenti: le molle di `motion.spring`, `src/ui/motion.ts`, la capsula della barra, l'«isola», fogli e liste | `tasks/TASK-388.md`, `DECISIONS.md` ADR-0329 e ADR-0293 |
+| Il video dell'anno, «Your year»: la scena, il globo, Apple Salute e l'archivio di Strava letti sul telefono | `tasks/TASK-402.md`, `DECISIONS.md` ADR-0336 e ADR-0254, `IMPORTAZIONI.md` §10 |
 | Cosa fare dopo | `ROADMAP.md`, `STATUS.md` |
 
 ## Stato dei documenti

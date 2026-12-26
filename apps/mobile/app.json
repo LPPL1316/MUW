@@ -20,7 +20,7 @@
         "CFBundleAllowMixedLocalizations": true,
         "UIBackgroundModes": ["audio"],
         "NSHealthUpdateUsageDescription": "MuW saves your finished activities to Apple Health, with their time, distance, route and, for runs, estimated calories, so they also appear in the Fitness app.",
-        "NSHealthShareUsageDescription": "MuW reads your heart rate from Apple Health during each activity, to show it with the activity and in your post. You can hide it before you publish."
+        "NSHealthShareUsageDescription": "MuW reads your heart rate from Apple Health during each activity, to show it with the activity and in your post. You can hide it before you publish. MuW also reads your workouts and their routes when you add them to the video of your year; they stay on your phone."
       },
       "entitlements": {
         "com.apple.developer.healthkit": true,
